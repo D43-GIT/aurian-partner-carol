@@ -44,10 +44,11 @@ body{
   font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
 }
 ::selection{background:var(--catch);color:var(--ink)}
-.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 100px}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,52px);max-width:19ch;letter-spacing:-.01em}
-h2{font-size:clamp(24px,3.8vw,33px);margin-bottom:6px}
+h2{font-size:clamp(24px,3.8vw,33px);margin:0 0 6px}
+h2.section{margin-top:72px}
 h3{font-size:clamp(18px,2.6vw,21px);margin:0 0 4px}
 p{margin:10px 0}
 a{color:var(--gold-dk);text-decoration:none}
@@ -75,8 +76,10 @@ header{
 .headlinks a{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);transition:color 240ms var(--ease)}
 .headlinks a:hover{color:var(--gold-dk)}
 
-.hero{padding:56px 0 8px}
-.hero .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.hero{padding:64px 0 8px}
+.hero .top{margin-bottom:22px}
+.eyebrow-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.prepared-for{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.04em;color:var(--ink-3);white-space:nowrap}
 
 /* ---- stat strip ---- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line-2);
@@ -90,7 +93,7 @@ header{
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
 .cards>*{min-width:0}
 .card{
-  background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:20px 22px;
+  background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:24px 26px;
   transition:transform 280ms var(--ease),box-shadow 280ms var(--ease),border-color 280ms var(--ease);
   position:relative;
 }
@@ -101,17 +104,25 @@ header{
 }
 .card .ic{width:34px;height:34px;border-radius:9px;background:var(--card-2);display:grid;place-items:center;
   color:var(--gold-dk);margin-bottom:12px;font-size:17px;transition:background 280ms var(--ease),transform 280ms var(--ease)}
+.card-yes{border-color:var(--gold)}
+.card-yes .ic{background:var(--gold);color:var(--ink)}
+.card-no{opacity:.72}
+.card-no .ic{background:transparent;border:1.5px solid var(--line);color:var(--ink-3)}
+.card-no:hover{opacity:1}
 .card:hover .ic{background:var(--gold);color:var(--ink);transform:scale(1.06)}
 .card p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
 
 /* ---- pricing table ---- */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-2);border-radius:var(--r);
   background:var(--card);margin:16px 0}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+tr.recommended td{background:linear-gradient(90deg,rgba(201,166,107,.10),rgba(201,166,107,.03))}
+tr.recommended{position:relative}
+tr.recommended td:first-child{border-left:3px solid var(--gold)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
 th{background:var(--ink);color:var(--ground);text-align:left;padding:12px 16px;
   font-family:'Geist Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap}
 th.n{text-align:right}
-td{padding:14px 16px;border-bottom:1px solid var(--line-2);vertical-align:top;transition:background 200ms var(--ease)}
+td{padding:20px 18px;border-bottom:1px solid var(--line-2);vertical-align:top;transition:background 200ms var(--ease);line-height:1.5}
 tbody tr:hover td{background:var(--card-2)}
 tr:last-child td{border-bottom:0}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;font-family:'Geist Mono',monospace}
@@ -131,6 +142,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-
 .panel b{color:var(--catch)}
 .panel .sub{color:#B7AF9E}
 .panel table{min-width:460px}
+.panel td{padding:16px 16px}
 .panel .tw{background:transparent;border-color:#3A382F}
 .panel th{background:#2A2820;color:var(--catch)}
 .panel td{border-bottom-color:#332F26}
@@ -172,7 +184,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-
 .note .k{font-family:'Geist Mono',monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
   color:var(--gold-dk);font-weight:500;margin-bottom:3px}
 
-footer{margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line-2);
+footer{margin-top:64px;padding:26px 0 0;border-top:1px solid var(--line-2);
   font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-3);line-height:1.9;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -285,55 +297,57 @@ footer{margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line-2);
 <div class="hero reveal in">
   <div class="top">
     <div>
-      <div class="eyebrow"><svg class="icon"><use href="#i-sparkles"/></svg> Partner Programme</div>
+      <div class="eyebrow-row">
+        <div class="eyebrow"><svg class="icon"><use href="#i-sparkles"/></svg> Partner Programme</div>
+        <div class="prepared-for">Prepared for Marketing Flow &middot; August 2026</div>
+      </div>
       <h1 style="margin-top:10px">We make the ads.<br>None of it is filmed.</h1>
     </div>
-    <div class="sub" style="text-align:right;white-space:nowrap">Prepared for Marketing Flow<br>August 2026</div>
   </div>
   <hr class="rule">
   <p class="lede">Aurian Haus makes short-form video and image ads for product brands. Every frame is AI generated, directed and quality checked by two humans. No crew, no studio hire, no shoot day to schedule around.</p>
   <p class="lede">Your client sends us a product photo. We send back a batch of ads.</p>
 
   <div class="stats reveal">
-    <div class="stat"><div class="n">$536</div><div class="l">One client, one year</div></div>
-    <div class="stat"><div class="n">15%</div><div class="l">First payment</div></div>
-    <div class="stat"><div class="n">5%</div><div class="l">Every batch after</div></div>
-    <div class="stat"><div class="n">12mo</div><div class="l">Per client</div></div>
+    <div class="stat"><div class="n">15%</div><div class="l">You earn, first payment</div></div>
+    <div class="stat"><div class="n">5%</div><div class="l">You earn, every batch after</div></div>
+    <div class="stat"><div class="n">12mo</div><div class="l">Per client you introduce</div></div>
+    <div class="stat"><div class="n">$0</div><div class="l">Cost or risk to you</div></div>
   </div>
 </div>
 
-<h2 class="reveal">Who it works for</h2>
+<h2 class="reveal section">Who it works for</h2>
 <hr class="rule reveal">
 <div class="cards">
-  <div class="card reveal">
+  <div class="card reveal card-yes">
     <div class="ic"><svg class="icon"><use href="#i-check"/></svg></div>
     <h3>Good fit</h3>
     <p>Founder-led brands with a physical product they're proud of. Already selling on Shopify, already posting to Instagram. 5k&ndash;250k followers. Beauty, skincare, fragrance, wellness devices.</p>
   </div>
-  <div class="card reveal">
+  <div class="card reveal card-no">
     <div class="ic"><svg class="icon"><use href="#i-world"/></svg></div>
     <h3>Not a fit</h3>
     <p>Software, services, anything without a product you can hold. Brands with a dead Instagram. We'll tell you honestly if one of yours isn't right, rather than take the job.</p>
   </div>
 </div>
 
-<h2 class="reveal">What your client pays</h2>
+<h2 class="reveal section">What your client pays</h2>
 <hr class="rule reveal">
 <p class="sub reveal">One-off. Not a subscription, no lock-in. Prices include GST. Every package includes revisions, brand voice and captions, and full usage rights, forever.</p>
 <div class="tw reveal">
 <table>
 <thead><tr><th>Package</th><th>What they get</th><th class="n">Price</th></tr></thead>
 <tbody>
-<tr><td><b>Pilot</b><br><span class="sub">Try before committing</span></td><td>8 assets &middot; 3 video, 3 image, 2 graphic &middot; 1 product</td><td class="n">$947<br><span class="sub" style="font-weight:400">$474 first time</span></td></tr>
+<tr><td><b>Pilot</b><br><span class="sub" style="display:inline-block;margin-top:3px">Try before committing</span></td><td>8 assets &middot; 3 video, 3 image, 2 graphic &middot; 1 product</td><td class="n">$947<br><span class="sub" style="font-weight:400">$474 first time</span></td></tr>
 <tr><td><b>Starter</b></td><td>12 assets &middot; 5 video, 4 image, 3 graphic &middot; 1 product</td><td class="n">$1,397</td></tr>
-<tr><td><b class="star"><svg class="icon"><use href="#i-sparkles"/></svg> Growth</b><br><span class="sub">Most pick this</span></td><td>21 assets &middot; 8 video, 8 image, 5 graphic &middot; 2 products &middot; a custom character they own outright</td><td class="n">$2,147</td></tr>
+<tr class="recommended"><td><b class="star"><svg class="icon"><use href="#i-sparkles"/></svg> Growth</b><br><span class="sub" style="display:inline-block;margin-top:3px">Most pick this</span></td><td>21 assets &middot; 8 video, 8 image, 5 graphic &middot; 2 products &middot; a custom character they own outright</td><td class="n">$2,147</td></tr>
 <tr><td><b>Scale</b></td><td>42 assets &middot; 16 video, 16 image, 10 graphic &middot; 3 products &middot; unlimited revisions</td><td class="n">$3,947</td></tr>
 <tr><td><b>Custom</b></td><td>Bigger or unusual. We quote it.</td><td class="n">On scope</td></tr>
 </tbody>
 </table>
 </div>
 
-<h2 class="reveal">What you make</h2>
+<h2 class="reveal section">What you make</h2>
 <hr class="rule reveal">
 <p class="lede reveal">You introduce us. Your client pays us directly, so you carry no cost and no risk. We pay you a share of what we actually collect.</p>
 
@@ -356,7 +370,7 @@ footer{margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line-2);
   <p class="sub" style="margin-top:14px"><b>A real year:</b> one client starts on Growth and comes back twice more. That's $322 plus $107 plus $107 &mdash; <b>$536 to you</b>, for an introduction. Send three clients like that and it's $1,608.</p>
 </div>
 
-<h2 class="reveal">How it runs</h2>
+<h2 class="reveal section">How it runs</h2>
 <hr class="rule reveal">
 <ol class="steps reveal">
   <li><div><h3><svg class="icon"><use href="#i-users"/></svg> You introduce us</h3><p class="sub">An email, a DM, a name and a number. Tell us who they are so we can log it against you before the first conversation.</p></div></li>
@@ -365,7 +379,7 @@ footer{margin-top:56px;padding:22px 0 0;border-top:1px solid var(--line-2);
   <li><div><h3><svg class="icon"><use href="#i-coin"/></svg> We pay you</h3><p class="sub">Once their payment clears, we send you a statement and your share.</p></div></li>
 </ol>
 
-<h2 class="reveal">The bits worth reading</h2>
+<h2 class="reveal section">The bits worth reading</h2>
 <hr class="rule reveal">
 <div class="reveal">
 <div class="note"><div class="ic"><svg class="icon"><use href="#i-shield-check"/></svg></div><div><div class="k">AI disclosure</div>Everything we make is AI generated and we say so openly. Your client labels it as AI when they publish, using the caption and the platform toggle. We build that into the agreement rather than leaving it to chance.</div></div>
